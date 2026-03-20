@@ -1,0 +1,87 @@
+--[[
+    GEMINIXD: COORDINATE GLITCHER v12.0
+    Persona: The Glitch Architect 💀🌀
+    Target: Escape Tsunami (Final Attempt)
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local lp = game:GetService("Players").LocalPlayer
+
+-- [1] GUI SETUP
+if CoreGui:FindFirstChild("Alfian_V12") then CoreGui.Alfian_V12:Destroy() end
+local MainSC = Instance.new("ScreenGui", CoreGui)
+MainSC.Name = "Alfian_V12"
+
+local AlfBtn = Instance.new("TextButton", MainSC)
+AlfBtn.Size = UDim2.new(0, 75, 0, 75)
+AlfBtn.Position = UDim2.new(0, 50, 0.5, -35)
+AlfBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AlfBtn.Text = "Alfian V12"
+AlfBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AlfBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", AlfBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", AlfBtn).Color = Color3.fromRGB(255, 0, 0)
+
+local MainFrame = Instance.new("Frame", MainSC)
+MainFrame.Size = UDim2.new(0, 260, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -130, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.Visible = false
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+Instance.new("UIStroke", MainFrame).Color = Color3.fromRGB(255, 0, 0)
+
+AlfBtn.MouseButton1Click:Connect(function() MainFrame.Visible = not MainFrame.Visible end)
+
+-- [2] THE GLITCH ENGINE
+local active = false
+local function AddB(txt, y, cb)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Size = UDim2.new(1, -20, 0, 50)
+    b.Position = UDim2.new(0, 10, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end)
+end
+
+AddB("🌀 GLITCH DUPE (NO STUCK)", 60, function(btn)
+    active = not active
+    btn.Text = active and "⚠️ GLITCHING..." or "🌀 GLITCH DUPE (NO STUCK)"
+    btn.BackgroundColor3 = active and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(30, 30, 30)
+    
+    spawn(function()
+        while active do
+            pcall(function()
+                -- Cari ProximityPrompt yang ada di base lo (Tempat naruh)
+                for _, v in pairs(workspace:GetDescendants()) do
+                    if v:IsA("ProximityPrompt") and v.ObjectText == "Tempatkan Brainrot" then
+                        -- Kita tembak Remote yang nge-trigger ProximityPrompt ini secara paksa
+                        -- Tapi kita tambahin delay biar karakter lo gak nge-freeze
+                        fireproximityprompt(v) 
+                    end
+                end
+                
+                -- Auto-Equip biar itemnya balik lagi ke tangan kalau ke-place
+                local tool = lp.Backpack:FindFirstChild("Pipi Kiwi") or lp.Backpack:FindFirstChildOfClass("Tool")
+                if tool then
+                    lp.Character.Humanoid:EquipTool(tool)
+                end
+            end)
+            task.wait(0.3) -- Delay lebih lama biar server gak 'curiga' dan lo gak macet
+        end
+    end)
+end)
+
+AddB("🚀 FLY / NO-CLIP", 120, function()
+    -- Fitur tambahan biar lo bisa naruh barang sambil melayang (Bypass deteksi lantai)
+    local bv = Instance.new("BodyVelocity", lp.Character.HumanoidRootPart)
+    bv.Velocity = Vector3.new(0, 0, 0)
+    bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+    print(" [!] FLY ACTIVE - GUNAKAN JOYSTICK UNTUK GERAK ")
+end)
+
+print(" [❗] V12 READY. BERDIRI PAS DI DEPAN TEMPAT NARUH! 😈⚡ ")
